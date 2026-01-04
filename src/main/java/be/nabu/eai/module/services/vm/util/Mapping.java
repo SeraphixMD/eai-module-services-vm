@@ -138,7 +138,7 @@ public class Mapping {
 		RelativeLocationListener fromParentTransform = new RelativeLocationListener(from.getTree().localToParentTransformProperty());
 		RelativeLocationListener toParentTransform = new RelativeLocationListener(to.getTree().localToParentTransformProperty());
 		
-		sourceX.bind(from.rightAnchorXProperty().add(10)
+		sourceX.bind(from.rightAnchorXProperty().add(MainController.scaleByZoom(10))
 			.add(fromSceneTransform.xProperty())
 			.subtract(targetTransform.xProperty())
 			.subtract(fromParentTransform.xProperty()));
@@ -146,7 +146,7 @@ public class Mapping {
 			.add(fromSceneTransform.yProperty())
 			.subtract(targetTransform.yProperty())
 			.subtract(fromParentTransform.yProperty()));
-		targetX.bind(to.leftAnchorXProperty().subtract(10)
+		targetX.bind(to.leftAnchorXProperty().subtract(MainController.scaleByZoom(10))
 			.add(toSceneTransform.xProperty())
 			.subtract(targetTransform.xProperty())
 			.subtract(toParentTransform.xProperty()));
@@ -177,13 +177,14 @@ public class Mapping {
 				@Override
 				public void changed(ObservableValue<? extends Number> arg0, Number arg1, Number arg2) {
 					// we add a little bit of offset because the position is the top left x,y. depending on the angle of the curve, this can vary quite a bit over the size of the label
+					int scaledOffset = MainController.scaleByZoom(5);
 					Point2D positionOnCurve = EAIDeveloperUtils.getPositionOnCurve(curve, 0.2f);
-					flwSource.setLayoutX(positionOnCurve.getX() - 5);
-					flwSource.setLayoutY(positionOnCurve.getY() - 5);
-					
+					flwSource.setLayoutX(positionOnCurve.getX() - scaledOffset);
+					flwSource.setLayoutY(positionOnCurve.getY() - scaledOffset);
+
 					positionOnCurve = EAIDeveloperUtils.getPositionOnCurve(curve, 0.8f);
-					flwTarget.setLayoutX(positionOnCurve.getX() - 5);
-					flwTarget.setLayoutY(positionOnCurve.getY() - 5);
+					flwTarget.setLayoutX(positionOnCurve.getX() - scaledOffset);
+					flwTarget.setLayoutY(positionOnCurve.getY() - scaledOffset);
 				}
 			};
 			curve.startXProperty().addListener(changeListener);
@@ -198,10 +199,10 @@ public class Mapping {
 			changeListener.changed(null, null, null);
 		}
 		else {
-			flwSource.layoutXProperty().bind(sourceX.add(15));
-			flwSource.layoutYProperty().bind(sourceY.subtract(10));
-			flwTarget.layoutXProperty().bind(targetX.subtract(15));
-			flwTarget.layoutYProperty().bind(targetY.subtract(10));
+			flwSource.layoutXProperty().bind(sourceX.add(MainController.scaleByZoom(15)));
+			flwSource.layoutYProperty().bind(sourceY.subtract(MainController.scaleByZoom(10)));
+			flwTarget.layoutXProperty().bind(targetX.subtract(MainController.scaleByZoom(15)));
+			flwTarget.layoutYProperty().bind(targetY.subtract(MainController.scaleByZoom(10)));
 		}
 		
 		target.getChildren().addAll(flwSource, flwTarget);

@@ -398,9 +398,10 @@ public class InvokeWrapper {
 			input.getStyleClass().add("treeContainer");
 			output.getStyleClass().add("treeContainer");
 			
-			// the initial resize just won't work...
-			input.setPrefWidth(100);
-			output.setPrefWidth(100);
+			// set minimum width but allow trees to grow based on content (for larger fonts)
+			int scaledMinWidth = MainController.scaleByZoom(100);
+			input.setMinWidth(scaledMinWidth);
+			output.setMinWidth(scaledMinWidth);
 //			nameLabel.widthProperty().addListener(new ChangeListener<Number>() {
 //				@Override
 //				public void changed(ObservableValue<? extends Number> arg0, Number arg1, Number arg2) {

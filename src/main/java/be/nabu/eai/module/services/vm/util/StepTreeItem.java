@@ -92,16 +92,18 @@ public class StepTreeItem implements RemovableTreeItem<Step>, MovableTreeItem<St
 		leafProperty.set(!(itemProperty.get() instanceof StepGroup) || itemProperty.get() instanceof Map);
 //		graphicProperty.set(MainController.loadGraphic(VMServiceGUIManager.getIcon(itemProperty.get())));
 		ImageView loadGraphic = MainController.loadGraphic(VMServiceGUIManager.getIcon(itemProperty.get()));
-		if (loadGraphic.getImage().getHeight() > 16) {
+		int scaledIconSize = MainController.scaleByZoom(16);
+		if (loadGraphic.getImage().getHeight() > scaledIconSize) {
 			loadGraphic.setPreserveRatio(true);
-			loadGraphic.setFitHeight(16);
+			loadGraphic.setFitHeight(scaledIconSize);
 		}
 		HBox box = new HBox();
 		box.getChildren().add(loadGraphic);
 		box.setAlignment(Pos.CENTER);
-		box.setMinWidth(25);
-		box.setMaxWidth(25);
-		box.setPrefWidth(25);
+		int scaledContainerWidth = MainController.scaleByZoom(25);
+		box.setMinWidth(scaledContainerWidth);
+		box.setMaxWidth(scaledContainerWidth);
+		box.setPrefWidth(scaledContainerWidth);
 		graphicProperty.set(box);
 		if (!leafProperty.get()) {
 			TreeUtils.refreshChildren(new TreeItemCreator<Step>() {

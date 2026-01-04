@@ -668,15 +668,16 @@ public class VMServiceGUIManager implements PortableArtifactGUIManager<VMService
 		serviceController.getHbxButtons2().getChildren().add(createMoveButton(serviceTree, Direction.RIGHT, notLocked));
 		serviceController.getHbxButtons2().getChildren().add(createMoveButton(serviceTree, Direction.UP, notLocked));
 		serviceController.getHbxButtons2().getChildren().add(createMoveButton(serviceTree, Direction.DOWN, notLocked));
-		
-		serviceController.getHbxButtons().setPadding(new Insets(10));
-		serviceController.getHbxButtons2().setPadding(new Insets(10));
+
+		int scaledPadding = MainController.scaleByZoom(10);
+		serviceController.getHbxButtons().setPadding(new Insets(scaledPadding));
+		serviceController.getHbxButtons2().setPadding(new Insets(scaledPadding));
 		serviceController.getHbxButtons().setAlignment(Pos.TOP_CENTER);
 		serviceController.getHbxButtons2().setAlignment(Pos.BOTTOM_CENTER);
 		
 		TextField search = new TextField();
 		search.setPromptText("Search");
-		search.setMinWidth(300);
+		search.setMinWidth(MainController.scaleByZoom(300));
 		search.textProperty().addListener(new ChangeListener<String>() {
 			@Override
 			public void changed(ObservableValue<? extends String> arg0, String arg1, String arg2) {
@@ -688,10 +689,10 @@ public class VMServiceGUIManager implements PortableArtifactGUIManager<VMService
 		});
 		HBox searchBox = new HBox();
 		Label searchLabel = new Label("Search: ");
-		searchLabel.setPadding(new Insets(4, 10, 0, 5));
-		searchBox.setPadding(new Insets(0, 0, 0, 10));
-//		HBox filler = new HBox();
-//		HBox.setHgrow(filler, Priority.ALWAYS);
+		searchLabel.setPadding(new Insets(MainController.scaleByZoom(4), MainController.scaleByZoom(10), 0, MainController.scaleByZoom(5)));
+		searchBox.setPadding(new Insets(0, 0, 0, MainController.scaleByZoom(10)));
+		// HBox filler = new HBox();
+		// HBox.setHgrow(filler, Priority.ALWAYS);
 		searchBox.setAlignment(Pos.TOP_RIGHT);
 		searchBox.getChildren().addAll(search);
 		HBox.setHgrow(searchBox, Priority.ALWAYS);
@@ -919,9 +920,9 @@ public class VMServiceGUIManager implements PortableArtifactGUIManager<VMService
 		serviceController.getChkValidateOutput().disableProperty().bind(notLocked);
 		
 		serviceController.getTxtInterface().setPromptText("Defined Interface");
-		serviceController.getBoxInterface().setPadding(new Insets(10, 20, 10, 20));
-		serviceController.getChkValidateInput().setPadding(new Insets(14, 20, 10, 15));
-		serviceController.getChkValidateOutput().setPadding(new Insets(14, 20, 10, 15));
+		serviceController.getBoxInterface().setPadding(new Insets(MainController.scaleByZoom(10), MainController.scaleByZoom(20), MainController.scaleByZoom(10), MainController.scaleByZoom(20)));
+		serviceController.getChkValidateInput().setPadding(new Insets(MainController.scaleByZoom(14), MainController.scaleByZoom(20), MainController.scaleByZoom(10), MainController.scaleByZoom(15)));
+		serviceController.getChkValidateOutput().setPadding(new Insets(MainController.scaleByZoom(14), MainController.scaleByZoom(20), MainController.scaleByZoom(10), MainController.scaleByZoom(15)));
 		serviceController.getChkValidateOutput().setContentDisplay(ContentDisplay.RIGHT);
 		
 //		serviceController.getChkValidateInput().setStyle("-fx-border")

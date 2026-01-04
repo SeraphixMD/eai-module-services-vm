@@ -22,6 +22,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.ResourceBundle;
 
+import be.nabu.eai.developer.MainController;
 import be.nabu.eai.developer.api.Component;
 import be.nabu.eai.developer.api.Controller;
 import be.nabu.libs.validator.api.ValidationMessage;
@@ -137,11 +138,12 @@ public class VMServiceController implements Initializable, Controller {
 		// this makes the scrollpanes within useless
 		// we force this size to make sure we can actually scroll properly
 		// note that modules that depend on this panmap without the tabs (e.g. workflow), they might need to do some manual overrides!
-		panMap.maxHeightProperty().bind(allTabs.heightProperty().subtract(30));
+		int scaledTabHeaderOffset = MainController.scaleByZoom(30);
+		panMap.maxHeightProperty().bind(allTabs.heightProperty().subtract(scaledTabHeaderOffset));
 		panMap.maxWidthProperty().bind(allTabs.widthProperty());
-		panMap.prefHeightProperty().bind(allTabs.heightProperty().subtract(30));
+		panMap.prefHeightProperty().bind(allTabs.heightProperty().subtract(scaledTabHeaderOffset));
 		panMap.prefWidthProperty().bind(allTabs.widthProperty());
-		panMap.minHeightProperty().bind(allTabs.heightProperty().subtract(30));
+		panMap.minHeightProperty().bind(allTabs.heightProperty().subtract(scaledTabHeaderOffset));
 		panMap.minWidthProperty().bind(allTabs.widthProperty());
 	}
 

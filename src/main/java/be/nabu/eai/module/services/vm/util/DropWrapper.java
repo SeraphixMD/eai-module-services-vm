@@ -54,9 +54,9 @@ public class DropWrapper {
 		// allow key events
 		image.setFocusTraversable(true);
 		((Pane) cell.getTree().getParent()).getChildren().add(image);
-		image.layoutXProperty().bind(cell.leftAnchorXProperty().subtract(10));
+		image.layoutXProperty().bind(cell.leftAnchorXProperty().subtract(MainController.scaleByZoom(10)));
 		// image is 16 pixels, we want to center it
-		image.layoutYProperty().bind(cell.leftAnchorYProperty().subtract(8));
+		image.layoutYProperty().bind(cell.leftAnchorYProperty().subtract(MainController.scaleByZoom(8)));
 		// make invisible if it is not in scope
 		if (Boolean.FALSE.toString().equals(System.getProperty(SHOW_HIDDEN_FIXED, "true"))) {
 			image.visibleProperty().bind(cell.getNode().visibleProperty());
